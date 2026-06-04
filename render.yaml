@@ -1,0 +1,28 @@
+services:
+  - type: web
+    name: dss-esign-portal
+    env: docker
+    dockerfilePath: ./Dockerfile.esign
+    plan: starter
+    healthCheckPath: /health
+    disk:
+      name: dss-esign-data
+      mountPath: /var/dss-esign
+      sizeGB: 1
+    envVars:
+      - key: DSS_CONFIG
+        value: src/config/dss_document_automation.yaml
+      - key: DSS_ESIGN_HOST
+        value: 0.0.0.0
+      - key: DSS_ESIGN_PORT
+        value: 8787
+      - key: DSS_ESIGN_PUBLIC_BASE_URL
+        sync: false
+      - key: DSS_ESIGN_ADMIN_TOKEN
+        sync: false
+      - key: DSS_ESIGN_RUNTIME_DIR
+        value: /var/dss-esign
+      - key: DSS_ESIGN_ANIMATED_LOGO_PATH
+        value: /app/assets/brand/dss-logo.svg
+      - key: DSS_ESIGN_DEV_MODE
+        value: "0"
