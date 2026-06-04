@@ -1,0 +1,21 @@
+FROM python:3.12-slim
+
+ENV PYTHONDONTWRITEBYTECODE=1
+ENV PYTHONUNBUFFERED=1
+ENV PYTHONPATH=/app/src
+ENV DSS_ESIGN_HOST=0.0.0.0
+ENV DSS_ESIGN_PORT=8787
+ENV DSS_ESIGN_ANIMATED_LOGO_PATH=/app/assets/brand/dss-logo.svg
+
+WORKDIR /app
+
+COPY requirements-google.txt /app/requirements-google.txt
+RUN pip install --no-cache-dir -r /app/requirements-google.txt
+
+COPY app.b64.part* /app/
+RUN python -c "import base64, glob, pathlib; data=''.join(pathlib.Path(p).read_text() for p in sorted(glob.glob('/app/app.b64.part*'))); pathlib.Path('/app/app.zip').write_bytes(base64.b64decode(data))"
+RUN python -m zipfile -e /app/app.zip /app && rm /app/app.zip /app/app.b64.part*
+
+EXPOSE 8787
+
+CMD ["python", "src/run_esign_server.py"]
