@@ -1,0 +1,49 @@
+projects_root_folder_id: "1u9H9typvV4qDmQCufaoO2HiGCmXkqMRB"
+documents_folder_id: "1cmaCXabn2sHZEOCAb_ebf2eTLxKsd8vU"
+business_plan_spreadsheet_id: "1oytB8MwelaFdlDBAfuY8EYtvR4L88FPokaGp5wkpBZY"
+templates_subfolder_name: "DSS Templates"
+owner_email: "reach@diamondstatestudios.com"
+client_send_email: "reach@diamondstatestudios.com"
+agent_email: "agent@diamondstatestudios.com"
+website: "diamondstatestudios.com"
+business_name: "Diamond State Studios LLC"
+public_brand_name: "Diamond State Studios"
+signer_name: "Ulises Holling Garcia"
+signer_title: "Owner"
+default_revision_window_business_days: 5
+default_archive_window_days: 30
+project_folder_name_format: "YYYY-MM-DD - Client Name - Project Name"
+payment_confirmation_auto_send: false
+feedback_followup_auto_send: false
+feedback_followup_delay_days: 3
+esign_provider: "custom"
+esign_token_expiration_days: 14
+esign_auto_send_signed_copy: true
+esign_require_owner_approval_before_send: true
+esign_audit_folder_name: "00 Admin"
+esign_signed_folder_name: "01 Agreements + Invoices / Approved"
+esign_animated_logo_path: "assets/brand/dss-logo.svg"
+token_budget_enabled: true
+token_budget_cache_dir: ".codex-temp/token_budget_cache"
+token_budget_max_context_chars: 12000
+token_budget_excerpt_chars: 1200
+logo_search_terms:
+  - "FULL LOGO BLACK"
+  - "Full Logo Black"
+  - "Diamond State Studios Full Logo Black"
+  - "DSS Full Logo Black"
+payment_confirmation_required_evidence:
+  - "payment notification email"
+  - "payment receipt email"
+  - "payment platform record"
+  - "owner confirmation"
+project_subfolders:
+  - "00 Admin"
+  - "01 Agreements + Invoices"
+  - "01 Agreements + Invoices / Approved"
+  - "02 Creative Brief + Shot List"
+  - "03 Raw Media"
+  - "04 Project Files"
+  - "05 Exports"
+  - "06 Delivery"
+  - "07 Portfolio + Social"
